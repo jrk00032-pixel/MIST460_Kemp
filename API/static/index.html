@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173c33">
+  <title>Roomfinder | Campus study spaces</title>
+  <link rel="stylesheet" href="assets/rooms.css">
+  <script src="assets/rooms.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell masthead">
+      <a class="brand" href="./"><span class="mark" aria-hidden="true">▦</span> Roomfinder</a>
+      <nav aria-label="Room views">
+        <a href="#availability">Find a room</a>
+        <a href="#occupancy">Live occupancy</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="shell">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">Campus study spaces</p>
+        <h1 id="hero-title">A place to focus.</h1>
+        <p>Find a study room for yourself or your group, or check which rooms are occupied right now.</p>
+      </div>
+    </section>
+
+    <section class="workspace" id="availability" aria-labelledby="availability-heading">
+      <div class="section-heading">
+        <h2 id="availability-heading">Find a room</h2>
+        <p>Search open time slots by date and room features.</p>
+      </div>
+      <form id="filters">
+        <div class="fields">
+          <label>Date<input name="available_date" type="date" required></label>
+          <label>Start time<input name="start_time" type="time"></label>
+          <label>End time<input name="end_time" type="time"></label>
+          <label>Floor<input name="floor" type="number" min="1" placeholder="Any"></label>
+          <label>Seats needed<input name="seats" type="number" min="1" placeholder="Any"></label>
+        </div>
+        <div class="form-actions">
+          <label class="checkbox"><input name="whiteboard" type="checkbox" value="true"> Whiteboard required</label>
+          <button type="submit">Search availability <span aria-hidden="true">→</span></button>
+        </div>
+      </form>
+      <p id="availability-status" class="status" role="status"></p>
+      <div id="availability-results" class="cards"></div>
+    </section>
+
+    <section class="workspace" id="occupancy" aria-labelledby="occupancy-heading">
+      <div class="section-heading occupancy-heading">
+        <div>
+          <h2 id="occupancy-heading">Live occupancy</h2>
+          <p>See which rooms are vacant or occupied when you check.</p>
+        </div>
+        <button id="refresh" class="secondary" type="button">Refresh occupancy</button>
+      </div>
+      <p id="occupancy-status" class="status" role="status"></p>
+      <div id="occupancy-results" class="cards"></div>
+    </section>
+  </main>
+</body>
+</html>

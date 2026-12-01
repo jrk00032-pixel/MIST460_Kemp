@@ -1,4 +1,8 @@
+from pathlib import Path
+
 from fastapi import FastAPI
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from create_room_availability_between_dates import create_room_availability_between_dates
 from record_event import record_event
 from get_occupancy_status_for_all_rooms import get_occupancy_status_for_all_rooms
@@ -87,3 +91,11 @@ def check_out_endpoint(reservation_id: int):
 @app.get("/get_usage_statistics/")
 def get_usage_statistics_endpoint(start_date: str | None = None, end_date: str | None = None):
     return get_usage_statistics(start_date, end_date)
+
+STATIC_DIR = Path(__file__).resolve().parent / "static"
+app.mount("/assets", StaticFiles(directory=STATIC_DIR / "assets"), name="assets")
+
+
+@app.get("/")
+def serve_index():
+    return FileResponse(STATIC_DIR / "index.html")
