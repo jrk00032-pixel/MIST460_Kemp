@@ -1,3 +1,5 @@
+import "./rooms.css";
+
 const filters = document.querySelector("#filters");
 const search = filters.querySelector("button");
 const refresh = document.querySelector("#refresh");
